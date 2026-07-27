@@ -1,0 +1,110 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Dashboard - Grama Sahayaka{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-10 animate-slide-up">
+        <h1 class="text-3xl font-extrabold text-slate-800">Admin Dashboard</h1>
+        <p class="mt-2 text-slate-600">Overview of all help requests in the system.</p>
+    </div>
+
+    <!-- Stats grid -->
+    <div class="mb-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="stat-card from-slate-50 to-slate-100">
+            <p class="text-sm font-medium text-slate-500">Total Requests</p>
+            <p class="mt-2 text-4xl font-extrabold text-slate-800">{{ total }}</p>
+        </div>
+        <div class="stat-card from-amber-50 to-orange-50">
+            <p class="text-sm font-medium text-slate-500">Pending</p>
+            <p class="mt-2 text-4xl font-extrabold text-amber-600">{{ pending }}</p>
+        </div>
+        <div class="stat-card from-blue-50 to-indigo-50">
+            <p class="text-sm font-medium text-slate-500">In Progress</p>
+            <p class="mt-2 text-4xl font-extrabold text-blue-600">{{ in_progress }}</p>
+        </div>
+        <div class="stat-card from-emerald-50 to-teal-50">
+            <p class="text-sm font-medium text-slate-500">Resolved</p>
+            <p class="mt-2 text-4xl font-extrabold text-emerald-600">{{ resolved }}</p>
+        </div>
+    </div>
+
+    <div class="mb-10 grid gap-6 lg:grid-cols-2">
+        <!-- By category -->
+        <div class="card">
+            <h2 class="mb-4 text-lg font-bold text-slate-800">By Category</h2>
+            <div class="space-y-3">
+                {% for item in by_category %}
+                <div class="flex items-center justify-between">
+                    <span class="font-medium text-slate-700">{{ item.category }}</span>
+                    <div class="flex items-center gap-3">
+                        <div class="h-2 w-32 rounded-full bg-slate-100">
+                            <div class="h-2 rounded-full bg-brand-500" style="width: {% widthratio item.count total 100 %}%"></div>
+                        </div>
+                        <span class="w-8 text-right font-bold text-brand-700">{{ item.count }}</span>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-slate-500">No data yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- By status -->
+        <div class="card">
+            <h2 class="mb-4 text-lg font-bold text-slate-800">By Status</h2>
+            <div class="space-y-3">
+                {% for item in by_status %}
+                <div class="flex items-center justify-between">
+                    <span class="badge badge-{{ item.status }}">{{ item.status|title }}</span>
+                    <span class="font-bold text-slate-700">{{ item.count }}</span>
+                </div>
+                {% empty %}
+                <p class="text-slate-500">No data yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent requests table -->
+    <div class="card overflow-hidden !p-0">
+        <div class="border-b border-slate-100 px-6 py-4">
+            <h2 class="text-lg font-bold text-slate-800">Recent Requests</h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-100 bg-slate-50">
+                    <tr>
+                        <th class="px-6 py-3 font-semibold text-slate-600">ID</th>
+                        <th class="px-6 py-3 font-semibold text-slate-600">Name</th>
+                        <th class="px-6 py-3 font-semibold text-slate-600">Category</th>
+                        <th class="px-6 py-3 font-semibold text-slate-600">Urgency</th>
+                        <th class="px-6 py-3 font-semibold text-slate-600">Status</th>
+                        <th class="px-6 py-3 font-semibold text-slate-600">Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in recent_requests %}
+                    <tr class="border-b border-slate-50 hover:bg-slate-50/50">
+                        <td class="px-6 py-4">
+                            <a href="{% url 'track' %}?id={{ req.tracking_id }}" class="font-mono font-semibold text-brand-700 hover:underline">
+                                {{ req.tracking_id }}
+                            </a>
+                        </td>
+                        <td class="px-6 py-4">{{ req.name }}</td>
+                        <td class="px-6 py-4">{{ req.category }}</td>
+                        <td class="px-6 py-4"><span class="badge badge-{{ req.urgency }}">{{ req.get_urgency_display }}</span></td>
+                        <td class="px-6 py-4"><span class="badge badge-{{ req.status }}">{{ req.get_status_display }}</span></td>
+                        <td class="px-6 py-4 text-slate-500">{{ req.submitted_at|timesince }} ago</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-12 text-center text-slate-500">No requests yet. Share the app with your community!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
