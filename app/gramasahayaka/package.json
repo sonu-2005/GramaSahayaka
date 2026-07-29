@@ -1,0 +1,14 @@
+{
+  "name": "gramasahayaka",
+  "version": "2.0.0",
+  "description": "Grama Sahayaka - Village Help System",
+  "scripts": {
+    "build:css": "tailwindcss -i ./core/static/css/input.css -o ./core/static/css/style.css --minify",
+    "watch:css": "tailwindcss -i ./core/static/css/input.css -o ./core/static/css/style.css --watch"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.3"
+  }
+}

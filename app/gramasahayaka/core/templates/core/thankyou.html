@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Thank You - Grama Sahayaka{% endblock %}
+
+{% block content %}
+<section class="flex min-h-[70vh] items-center justify-center px-4 py-16">
+    <div class="card max-w-lg text-center animate-slide-up">
+        <div class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-emerald-100 text-5xl animate-float">
+            ✅
+        </div>
+        <h1 class="mb-3 text-3xl font-extrabold text-emerald-700">Request Submitted!</h1>
+        <p class="mb-6 text-slate-600">
+            We have received your help request. Our team will respond as soon as possible.
+        </p>
+
+        {% if tracking_id %}
+        <div class="mb-8 rounded-2xl border-2 border-dashed border-brand-200 bg-brand-50 p-6">
+            <p class="mb-2 text-sm font-medium text-slate-500">Your Tracking ID</p>
+            <p class="font-mono text-3xl font-extrabold tracking-widest text-brand-700">{{ tracking_id }}</p>
+            <p class="mt-3 text-sm text-slate-500">Save this ID to track your request status.</p>
+        </div>
+        {% endif %}
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:justify-center">
+            {% if tracking_id %}
+            <a href="{% url 'track' %}?id={{ tracking_id }}" class="btn-primary">
+                🔍 Track My Request
+            </a>
+            {% endif %}
+            <a href="{% url 'home' %}" class="btn-secondary">
+                🏠 Back to Home
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
